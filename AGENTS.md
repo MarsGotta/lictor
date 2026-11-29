@@ -119,7 +119,7 @@ The tree of `src/lictor/` and `tests/`, with what each package holds, is in [doc
 - **Suppressions:** Avoid `# noqa`, `# type: ignore`, or `# pragma: no cover`. If an external library has missing stubs, use targeted overrides in `pyproject.toml` rather than inline ignores.
 - **Domain Errors:** Raise domain-specific exceptions from `lictor.domain.errors` rather than generic `ValueError` or `RuntimeError`.
 - **Event-Driven Auditability:** Significant domain actions must emit typed `Event` objects adhering to CloudEvents specification.
-- **Language:** User-facing strings, error messages, event data, commit subjects and ADRs are in Spanish; identifiers and docstrings are mostly in English. Commits use Conventional Commits with Spanish descriptions. Design documents are in `references/` and `docs/adr/`.
+- **Language:** The process is in English: commits (Conventional Commits), pull requests, reviews, contributor docs and new ADRs. User-facing strings, error messages and event data are still in Spanish; identifiers and docstrings are in English. Scenarios keep the language their author wrote them in. Older commits, ADRs and design documents (`references/`, `docs/adr/`) stay in Spanish. The process around a change is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
