@@ -65,7 +65,7 @@ test('tiene los metadatos para buscadores y redes', async ({ page }) => {
     'content',
     'https://lictor.dev/og.png',
   );
-  for (const path of ['/favicon.svg', '/og.png', '/CNAME']) {
+  for (const path of ['/favicon.svg', '/og.png', '/CNAME', '/robots.txt']) {
     const response = await page.request.get(path);
     expect(response.status(), path).toBe(200);
   }

@@ -48,6 +48,7 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci
+      - run: npm run format:check
       # `astro check` y después `astro build`: un error de tipos no llega a publicarse.
       - run: npm run build
       # Humo, accesibilidad (axe, WCAG 2.2 AA), móvil, movimiento y regresión visual, sobre dist/.

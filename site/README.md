@@ -1,6 +1,6 @@
 # La web de Lictor
 
-La página de [lictor.dev](https://lictor.dev): una sola landing estática hecha con
+La página de [lictor.dev](https://lictor.dev): una landing estática hecha con
 [Astro](https://astro.build) y los componentes web de [Kimen](https://kimen.dev). GitHub Pages la
 publica desde este directorio con el workflow `.github/workflows/web.yml`.
 
@@ -14,61 +14,38 @@ Necesitas Node 22.23.4 o superior (Astro lo exige).
 ```bash
 cd site
 npm ci
-npm run dev       # http://localhost:4321, con recarga en caliente
-npm run build     # astro check y astro build, como el CI; deja la web en site/dist/
-npm run preview   # sirve site/dist/ tal como quedará publicada
+npm run dev           # http://localhost:4321, con recarga en caliente
+npm run build         # astro check y astro build, como el CI; deja la web en site/dist/
+npm run preview       # sirve site/dist/ tal como quedará publicada
+npm run format        # Prettier, con prettier-plugin-astro; el CI ejecuta format:check
 ```
 
 La versión que muestra la página sale de `pyproject.toml` al construir (`astro.config.mjs`), así
 que no hay que tocarla al publicar una versión de Lictor.
 
-## Pruebas
+### Cambiar un texto
 
-Son de extremo a extremo, con [Playwright](https://playwright.dev), contra la web construida
-(`astro preview` sobre `dist/`): prueban lo mismo que se publica. El CI las ejecuta en cada pull
-request, antes de publicar.
-
-```bash
-npm run build                 # las pruebas usan dist/
-npx playwright install chromium   # solo la primera vez
-npm test
-```
-
-| Fichero                       | Qué comprueba                                                                                                                                                                                                                                                                                                                          |
-| :---------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tests/smoke.spec.ts`         | Carga sin errores ni peticiones a terceros; los componentes de Kimen se registran; la versión es la de `pyproject.toml`; metadatos, favicon, `og.png` y `CNAME`; los enlaces de la navegación llevan a su sección y los externos se abren aparte con `noopener`; las pestañas cambian de panel; el botón copia la orden de instalación |
-| `tests/accessibility.spec.ts` | axe con WCAG 2.2 AA, en claro y oscuro, en escritorio y móvil; el enlace para saltar al contenido; en móvil, las figuras que se desplazan se alcanzan y se mueven con el teclado, y en escritorio no añaden paradas vacías                                                                                                             |
-| `tests/responsive.spec.ts`    | Ningún desbordamiento horizontal de 320 a 1920 px; el menú plegado de móvil lleva a cada sección                                                                                                                                                                                                                                       |
-| `tests/motion.spec.ts`        | Con «reducir movimiento» no se anima nada; sin esa preferencia, las líneas se animan y se pausan al salir de la pantalla                                                                                                                                                                                                               |
-| `tests/visual.spec.ts`        | Regresión visual de la página entera: escritorio en claro y en oscuro, y móvil                                                                                                                                                                                                                                                         |
-
-### La regresión visual
-
-Las capturas de referencia (`tests/__screenshots__/`) son de Linux, hechas en el contenedor de
-Playwright, el mismo en que corre el CI: en macOS o Windows el render cambia, así que allí esas
-pruebas se saltan. La versión de Lictor se tapa en las capturas, para que publicar una versión no
-cuente como un cambio de diseño.
-
-Cuando un cambio de diseño es intencionado, se rehacen con Docker:
-
-```bash
-npm run test:visual:update
-```
-
-Revisa las capturas nuevas antes del commit: son lo que el CI dará por bueno a partir de entonces.
+Los textos, las tablas y los bloques de código están en `src/data/contenido.ts`, no en el
+marcado. Admiten un marcado mínimo: `código` entre comillas invertidas y **negrita** entre dobles
+asteriscos; `rich()` (`src/lib/rich.ts`) lo convierte en HTML y escapa todo lo demás. Los bloques
+de código son cadenas literales y se muestran tal cual, con su sangría.
 
 ## Cómo está hecha
 
-| Ruta                                | Qué contiene                                                                    |
-| :---------------------------------- | :------------------------------------------------------------------------------ |
-| `src/pages/index.astro`             | La landing, montada con una sección por componente                              |
-| `src/components/`                   | Cabecera, las siete secciones, el pie y el símbolo de Lictor (`LogoMark.astro`) |
-| `src/layouts/Base.astro`            | El documento: metadatos, hojas de Kimen, fuentes, tema y scripts                |
-| `src/styles/kimen-theme-planta.css` | **Planta**, el tema de Kimen de la web                                          |
-| `src/styles/landing.css`            | La maquetación y las animaciones de la página                                   |
-| `src/scripts/kimen.ts`              | Registra solo los componentes de Kimen que se usan                              |
-| `src/scripts/loops.ts`              | Pausa las animaciones en bucle que no están en pantalla                         |
-| `public/`                           | `CNAME` del dominio, favicon e imagen para redes sociales (`og.png`)            |
+| Ruta                                | Qué contiene                                                     |
+| :---------------------------------- | :--------------------------------------------------------------- |
+| `src/pages/index.astro`             | La landing, con una sección por componente                       |
+| `src/pages/404.astro`               | La página de error, fuera de buscadores y del sitemap            |
+| `src/components/`                   | Cabecera, las siete secciones, el pie y el símbolo de Lictor     |
+| `src/components/figuras/`           | Las siete figuras SVG animadas                                   |
+| `src/data/contenido.ts`             | Todo el contenido de la landing                                  |
+| `src/data/schema.ts`                | Los datos estructurados de schema.org (JSON-LD)                  |
+| `src/layouts/Base.astro`            | El documento: metadatos, hojas de Kimen, fuentes, tema y scripts |
+| `src/styles/kimen-theme-planta.css` | **Planta**, el tema de Kimen de la web                           |
+| `src/styles/landing.css`            | La maquetación y las animaciones de la página                    |
+| `src/scripts/`                      | Registro de Kimen, pausa fuera de pantalla y botón de pausa      |
+| `public/`                           | `CNAME`, `robots.txt`, iconos e imagen para redes (`og.png`)     |
+| `scripts/`                          | Generación de imágenes y de las capturas de referencia           |
 
 ### Kimen y el tema Planta
 
@@ -91,31 +68,77 @@ web: la página no hace ninguna petición a terceros.
 
 ### Animaciones
 
-Las líneas de montaje del hero, de «Cómo funciona», de las puertas y de la rama son SVG animados
-con CSS. Solo se mueven con `prefers-reduced-motion: no-preference`, y `loops.ts` las pausa
-cuando salen de la pantalla.
+Las figuras son SVG animados con CSS, y todas dependen de `data-motion="on"` en `.pl`:
 
-### La imagen para redes sociales
+- **Reducir movimiento.** Con `prefers-reduced-motion: reduce` no se mueve nada, y cada figura se
+  queda en un fotograma fijo.
+- **Pausa (WCAG 2.2.2).** El botón «Pausar animaciones», bajo la línea de montaje del hero, las
+  para todas y lo recuerda entre visitas (`localStorage`). Un script en línea aplica la pausa
+  guardada antes del primer pintado.
+- **Fuera de pantalla.** `loops.ts` pausa los bucles que no se ven.
 
-`public/og.png` es una captura de 1200 × 630 de la cabecera de la página, en claro. Muestra la
-versión del momento en que se hizo: conviene rehacerla cuando cambie lo que se ve arriba. Con
-`npm run build && npm run preview` en marcha, en otra terminal, con Chrome o Chromium (aquí, la
-ruta de macOS):
+### SEO
+
+La portada lleva URL canónica, Open Graph (con tamaño y texto alternativo de la imagen), tarjeta
+de Twitter y datos estructurados `SoftwareApplication` y `WebSite` con la versión de
+`pyproject.toml`. `@astrojs/sitemap` genera `sitemap-index.xml`, que `robots.txt` anuncia. La 404
+lleva `noindex` y queda fuera del sitemap.
+
+### Imágenes
+
+`public/og.png` (la cabecera de la portada a 1200 × 630, en claro y sin la línea de la versión,
+para que no envejezca) y `public/apple-touch-icon.png` (el símbolo a 180 × 180) salen de la propia
+web. Se rehacen cuando cambia lo que se ve arriba:
 
 ```bash
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
-  --blink-settings=preferredColorScheme=1 --window-size=1200,630 --virtual-time-budget=1500 \
-  --screenshot=public/og.png http://localhost:4321/
+npm run build && npm run images
 ```
 
-`preferredColorScheme=1` la fuerza en claro. Se hace sobre `preview` y no sobre `dev`, que añade
-la barra de herramientas de Astro.
+## Pruebas
+
+Son de extremo a extremo, con [Playwright](https://playwright.dev), contra la web construida
+(`astro preview` sobre `dist/`): prueban lo mismo que se publica. El CI las ejecuta en cada pull
+request, antes de publicar.
+
+```bash
+npm run build                     # las pruebas usan dist/
+npx playwright install chromium   # solo la primera vez
+npm test
+```
+
+- **`smoke.spec.ts`:** carga sin errores ni peticiones a terceros; los componentes de Kimen se
+  registran; la versión es la de `pyproject.toml`; metadatos y ficheros públicos; enlaces de la
+  navegación y externos; pestañas y botón de copiar.
+- **`accessibility.spec.ts`:** axe con WCAG 2.2 AA en claro y oscuro, en escritorio y móvil, y en
+  la 404; el enlace para saltar al contenido; las figuras desplazables con el teclado; las
+  columnas de la tabla de atajos para lector de pantalla.
+- **`motion.spec.ts`:** «reducir movimiento», la pausa fuera de pantalla y el botón «Pausar
+  animaciones», que se recuerda al volver.
+- **`responsive.spec.ts`:** ningún desbordamiento horizontal de 320 a 1920 px y el menú móvil.
+- **`seo.spec.ts`:** JSON-LD, imagen para redes, `robots.txt`, sitemap y la 404.
+- **`visual.spec.ts`:** regresión visual de la página entera, en escritorio claro y oscuro y en
+  móvil.
+
+### La regresión visual
+
+Las capturas de referencia (`tests/__screenshots__/`) son de Linux, hechas en el contenedor de
+Playwright, el mismo en que corre el CI: en macOS o Windows el render cambia, así que allí esas
+pruebas se saltan. La versión de Lictor se tapa en las capturas, para que publicar una versión no
+cuente como un cambio de diseño.
+
+Cuando un cambio de diseño es intencionado, se rehacen con Docker (o Colima):
+
+```bash
+npm run test:visual:update
+```
+
+Revisa las capturas nuevas antes del commit: son lo que el CI dará por bueno a partir de entonces.
 
 ## Publicación en GitHub Pages
 
-`web.yml` construye la web en cada pull request que toca `site/`, y la publica en cada push a
-`master` que toca `site/`, `pyproject.toml` o el propio workflow. También se puede lanzar a mano
-desde la pestaña Actions.
+`web.yml` comprueba el formato, construye y prueba la web en cada pull request que toca `site/`,
+y la publica en cada push a `master` que toca `site/`, `pyproject.toml` o el propio workflow.
+También se puede lanzar a mano desde la pestaña Actions.
 
 Para que funcione, hace falta una vez:
 

@@ -69,3 +69,21 @@ test('en escritorio esas figuras caben y no añaden paradas de teclado', async (
     await expect(page.getByRole('region', { name }), name).not.toHaveAttribute('tabindex', '0');
   }
 });
+
+test('cada fila de atajos dice a qué columna pertenece al lector de pantalla', async ({ page }) => {
+  await page.goto('/');
+  const first = page.locator('.pl-row').first();
+  await expect(first.locator('.pl-row-a')).toHaveText(
+    /^Lo que hace un agente sin vigilancia: Edita los tests/,
+  );
+  await expect(first.locator('.pl-row-b p')).toHaveText(
+    /^El control que lo corta: Sello SHA-256\./,
+  );
+  await expect(first.locator('.pl-sr').first()).not.toBeInViewport();
+});
+
+test('la página 404 cumple WCAG 2.2 AA', async ({ page }) => {
+  await page.goto('/no-existe');
+  const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  expect(violations.map((violation) => violation.id)).toEqual([]);
+});
