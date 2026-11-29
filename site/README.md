@@ -58,7 +58,18 @@ cuando salen de la pantalla.
 ### La imagen para redes sociales
 
 `public/og.png` es una captura de 1200 × 630 de la cabecera de la página, en claro. Muestra la
-versión del momento en que se hizo: conviene rehacerla cuando cambie lo que se ve arriba.
+versión del momento en que se hizo: conviene rehacerla cuando cambie lo que se ve arriba. Con
+`npm run build && npm run preview` en marcha, en otra terminal, con Chrome o Chromium (aquí, la
+ruta de macOS):
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+  --blink-settings=preferredColorScheme=1 --window-size=1200,630 --virtual-time-budget=1500 \
+  --screenshot=public/og.png http://localhost:4321/
+```
+
+`preferredColorScheme=1` la fuerza en claro. Se hace sobre `preview` y no sobre `dev`, que añade
+la barra de herramientas de Astro.
 
 ## Publicación en GitHub Pages
 
