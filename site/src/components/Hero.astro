@@ -104,9 +104,16 @@ import LineaMontaje from './figuras/LineaMontaje.astro';
       <LineaMontaje />
     </ki-scroller>
   </div>
-  <p class="pl-wrap pl-caption">
-    Animación ilustrativa de tres escenarios. El primero pasa a la primera. El segundo falla una
-    puerta, vuelve al agente con el error y pasa al segundo intento. El tercero agota sus intentos y
-    queda en cuarentena sin detener la línea.
-  </p>
+  <div class="pl-wrap pl-caption">
+    <div class="pl-caption-row">
+      <p>
+        Animación ilustrativa de tres escenarios. El primero pasa a la primera. El segundo falla una
+        puerta, vuelve al agente con el error y pasa al segundo intento. El tercero agota sus
+        intentos y queda en cuarentena sin detener la línea.
+      </p>
+      <ki-button class="pl-motion-toggle" toggle type="button" size="sm" variant="secondary">
+        Pausar animaciones
+      </ki-button>
+    </div>
+  </div>
 </section>

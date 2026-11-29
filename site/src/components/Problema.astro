@@ -2,6 +2,7 @@
 import { atajos } from '../data/contenido';
 import { rich } from '../lib/rich';
 
+// La cabecera de columnas es visual; cada fila repite su columna en texto para lector de pantalla.
 const columnas = {
   atajo: 'Lo que hace un agente sin vigilancia',
   control: 'El control que lo corta',
@@ -26,10 +27,13 @@ const columnas = {
       <ul class="pl-ledger-rows">
         {atajos.map(({ atajo, control, detalle, etiqueta }) => (
           <li class="pl-row">
-            <p class="pl-row-a" set:html={rich(atajo)} />
+            <p class="pl-row-a">
+              <span class="pl-sr">{columnas.atajo}:</span> <Fragment set:html={rich(atajo)} />
+            </p>
             <div class="pl-row-b">
               <p>
-                <strong>{control}</strong> <Fragment set:html={rich(detalle)} />
+                <span class="pl-sr">{columnas.control}:</span> <strong>{control}</strong>{' '}
+                <Fragment set:html={rich(detalle)} />
               </p>
               <code class="pl-tag">{etiqueta}</code>
             </div>

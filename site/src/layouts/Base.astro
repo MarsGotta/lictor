@@ -25,11 +25,19 @@ import { siteUrl } from '../site';
 interface Props {
   title: string;
   description: string;
+  /** Datos estructurados de schema.org para la página, en JSON-LD. */
+  jsonLd?: Record<string, unknown>;
+  /** Fuera de buscadores y del sitemap, como la 404. */
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, jsonLd, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
 const ogImage = new URL('/og.png', siteUrl).href;
+const ogImageAlt =
+  'Portada de lictor.dev: «El agente propone. Lictor dispone.» sobre la línea de montaje de Lictor.';
+// `</` dentro del JSON cerraría el <script>: se escapa como \u003c.
+const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
 ---
 
 <!doctype html>
@@ -39,8 +47,10 @@ const ogImage = new URL('/og.png', siteUrl).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#f7f8f6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#171a1c" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
@@ -50,11 +60,18 @@ const ogImage = new URL('/og.png', siteUrl).href;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
   </head>
   <body>
     <slot />
     <script src="../scripts/kimen.ts"></script>
     <script src="../scripts/loops.ts"></script>
+    <script src="../scripts/motion.ts"></script>
   </body>
 </html>

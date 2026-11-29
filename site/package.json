@@ -15,9 +15,11 @@
     "test": "playwright test",
     "test:visual:update": "bash scripts/update-visual-baselines.sh",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "images": "node scripts/make-images.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
     "@fontsource/barlow-condensed": "5.3.0",
     "@fontsource/jetbrains-mono": "5.3.0",
     "@kimen/elements": "0.6.0",
