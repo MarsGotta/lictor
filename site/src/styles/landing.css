@@ -354,10 +354,11 @@ body {
 }
 .pl-stage {
   margin-top: clamp(20px, 3vw, 36px);
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ki-outline-control) transparent;
+}
+/* En pantallas estrechas la figura se desplaza en horizontal dentro de un ki-scroller, que le da
+   nombre a la región y la añade al orden del teclado solo mientras desborda. */
+.pl-stage-scroller {
+  display: block;
 }
 .pl-line {
   display: block;

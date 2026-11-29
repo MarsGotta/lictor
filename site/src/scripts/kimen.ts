@@ -3,6 +3,7 @@ import { defineCustomElement as defineKiBadge } from '@kimen/elements/ki-badge';
 import { defineCustomElement as defineKiButton } from '@kimen/elements/ki-button';
 import { defineCustomElement as defineKiCodeBlock } from '@kimen/elements/ki-code-block';
 import { defineCustomElement as defineKiCopyButton } from '@kimen/elements/ki-copy-button';
+import { defineCustomElement as defineKiScroller } from '@kimen/elements/ki-scroller';
 import { defineCustomElement as defineKiTab } from '@kimen/elements/ki-tab';
 import { defineCustomElement as defineKiTabPanel } from '@kimen/elements/ki-tab-panel';
 import { defineCustomElement as defineKiTable } from '@kimen/elements/ki-table';
@@ -14,6 +15,7 @@ for (const define of [
   defineKiButton,
   defineKiCodeBlock,
   defineKiCopyButton,
+  defineKiScroller,
   defineKiTab,
   defineKiTabPanel,
   defineKiTable,
