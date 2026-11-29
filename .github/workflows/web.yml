@@ -1,7 +1,7 @@
 name: Web
 
-# Construye la web de site/ y la publica en GitHub Pages, en https://lictor.dev.
-# En una pull request solo la construye: así se ve que compila antes de fusionar.
+# Construye y prueba la web de site/, y la publica en GitHub Pages, en https://lictor.dev.
+# En una pull request solo la construye y la prueba: así se ve que funciona antes de fusionar.
 # La versión que muestra sale de pyproject.toml, así que un cambio de versión también la publica.
 
 on:
@@ -28,9 +28,13 @@ concurrency:
 
 jobs:
   build:
-    name: Construir la web
+    name: Construir y probar la web
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
+    # El contenedor de Playwright, con la versión de site/package.json: trae Chromium y sus
+    # dependencias, y es donde se hicieron las capturas de referencia de la regresión visual.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
     defaults:
       run:
         working-directory: site
@@ -46,6 +50,18 @@ jobs:
       - run: npm ci
       # `astro check` y después `astro build`: un error de tipos no llega a publicarse.
       - run: npm run build
+      # Humo, accesibilidad (axe, WCAG 2.2 AA), móvil, movimiento y regresión visual, sobre dist/.
+      - run: npx playwright test
+        env:
+          HOME: /root
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: informe-playwright
+          path: |
+            site/playwright-report/
+            site/test-results/
+          retention-days: 14
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

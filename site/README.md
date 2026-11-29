@@ -22,6 +22,41 @@ npm run preview   # sirve site/dist/ tal como quedará publicada
 La versión que muestra la página sale de `pyproject.toml` al construir (`astro.config.mjs`), así
 que no hay que tocarla al publicar una versión de Lictor.
 
+## Pruebas
+
+Son de extremo a extremo, con [Playwright](https://playwright.dev), contra la web construida
+(`astro preview` sobre `dist/`): prueban lo mismo que se publica. El CI las ejecuta en cada pull
+request, antes de publicar.
+
+```bash
+npm run build                 # las pruebas usan dist/
+npx playwright install chromium   # solo la primera vez
+npm test
+```
+
+| Fichero | Qué comprueba |
+| :--- | :--- |
+| `tests/smoke.spec.ts` | Carga sin errores ni peticiones a terceros; los componentes de Kimen se registran; la versión es la de `pyproject.toml`; metadatos, favicon, `og.png` y `CNAME`; los enlaces de la navegación llevan a su sección y los externos se abren aparte con `noopener`; las pestañas cambian de panel; el botón copia la orden de instalación |
+| `tests/accessibility.spec.ts` | axe con WCAG 2.2 AA, en claro y oscuro, en escritorio y móvil; el enlace para saltar al contenido; en móvil, las figuras que se desplazan se alcanzan y se mueven con el teclado, y en escritorio no añaden paradas vacías |
+| `tests/responsive.spec.ts` | Ningún desbordamiento horizontal de 320 a 1920 px; el menú plegado de móvil lleva a cada sección |
+| `tests/motion.spec.ts` | Con «reducir movimiento» no se anima nada; sin esa preferencia, las líneas se animan y se pausan al salir de la pantalla |
+| `tests/visual.spec.ts` | Regresión visual de la página entera: escritorio en claro y en oscuro, y móvil |
+
+### La regresión visual
+
+Las capturas de referencia (`tests/__screenshots__/`) son de Linux, hechas en el contenedor de
+Playwright, el mismo en que corre el CI: en macOS o Windows el render cambia, así que allí esas
+pruebas se saltan. La versión de Lictor se tapa en las capturas, para que publicar una versión no
+cuente como un cambio de diseño.
+
+Cuando un cambio de diseño es intencionado, se rehacen con Docker:
+
+```bash
+npm run test:visual:update
+```
+
+Revisa las capturas nuevas antes del commit: son lo que el CI dará por bueno a partir de entonces.
+
 ## Cómo está hecha
 
 | Ruta | Qué contiene |
@@ -37,9 +72,14 @@ que no hay que tocarla al publicar una versión de Lictor.
 
 ### Kimen y el tema Planta
 
-La página usa nueve componentes de Kimen: `ki-top-nav`, `ki-button`, `ki-copy-button`,
-`ki-code-block`, `ki-tabs`, `ki-tab`, `ki-tab-panel`, `ki-table` y `ki-badge`. Cada uno carga su
-hoja de tokens (`@kimen/tokens/css/ki-<etiqueta>`) sobre el núcleo (`@kimen/tokens/css/core`).
+La página usa diez componentes de Kimen: `ki-top-nav`, `ki-button`, `ki-copy-button`,
+`ki-code-block`, `ki-tabs`, `ki-tab`, `ki-tab-panel`, `ki-table`, `ki-badge` y `ki-scroller`. Cada
+uno carga su hoja de tokens (`@kimen/tokens/css/ki-<etiqueta>`) sobre el núcleo
+(`@kimen/tokens/css/core`).
+
+`ki-scroller` envuelve las dos figuras anchas (la línea de montaje y las puertas): en pantallas
+estrechas se desplazan en horizontal, y el componente les da nombre de región y las añade al orden
+del teclado solo mientras desbordan.
 
 El tema Planta se activa con `data-ki-theme="planta"` en `<html>` y reasigna los tokens de Kimen:
 neutros gris verdoso, el amarillo de señalización como color de marca, radios pequeños y Barlow
