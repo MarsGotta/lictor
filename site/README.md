@@ -32,20 +32,21 @@ de código son cadenas literales y se muestran tal cual, con su sangría.
 
 ## Cómo está hecha
 
-| Ruta                                | Qué contiene                                                     |
-| :---------------------------------- | :--------------------------------------------------------------- |
-| `src/pages/index.astro`             | La landing, con una sección por componente                       |
-| `src/pages/404.astro`               | La página de error, fuera de buscadores y del sitemap            |
-| `src/components/`                   | Cabecera, las siete secciones, el pie y el símbolo de Lictor     |
-| `src/components/figuras/`           | Las siete figuras SVG animadas                                   |
-| `src/data/contenido.ts`             | Todo el contenido de la landing                                  |
-| `src/data/schema.ts`                | Los datos estructurados de schema.org (JSON-LD)                  |
-| `src/layouts/Base.astro`            | El documento: metadatos, hojas de Kimen, fuentes, tema y scripts |
-| `src/styles/kimen-theme-planta.css` | **Planta**, el tema de Kimen de la web                           |
-| `src/styles/landing.css`            | La maquetación y las animaciones de la página                    |
-| `src/scripts/`                      | Registro de Kimen, pausa fuera de pantalla y botón de pausa      |
-| `public/`                           | `CNAME`, `robots.txt`, iconos e imagen para redes (`og.png`)     |
-| `scripts/`                          | Generación de imágenes y de las capturas de referencia           |
+| Ruta                                | Qué contiene                                                      |
+| :---------------------------------- | :---------------------------------------------------------------- |
+| `src/pages/index.astro`             | La landing, con una sección por componente                        |
+| `src/pages/404.astro`               | La página de error, fuera de buscadores y del sitemap             |
+| `src/components/`                   | Cabecera, las siete secciones, el pie y el símbolo de Lictor      |
+| `src/components/figuras/`           | Las siete figuras SVG animadas                                    |
+| `src/data/contenido.ts`             | Todo el contenido de la landing                                   |
+| `src/data/schema.ts`                | Los datos estructurados de schema.org (JSON-LD)                   |
+| `src/layouts/Base.astro`            | El documento: metadatos, hojas de Kimen, fuentes, tema y scripts  |
+| `src/styles/kimen-theme-planta.css` | **Planta**, el tema de Kimen de la web                            |
+| `src/styles/landing.css`            | Importa, en el orden de la cascada, las hojas de `landing/`       |
+| `src/styles/landing/`               | Una hoja por sección, las piezas de las figuras y sus animaciones |
+| `src/scripts/`                      | Registro de Kimen, pausa fuera de pantalla y botón de pausa       |
+| `public/`                           | `CNAME`, `robots.txt`, iconos e imagen para redes (`og.png`)      |
+| `scripts/`                          | Generación de imágenes y de las capturas de referencia            |
 
 ### Kimen y el tema Planta
 
@@ -65,6 +66,21 @@ preferencia del sistema.
 
 Las tres fuentes (Instrument Sans, Barlow Condensed y JetBrains Mono) se sirven desde la propia
 web: la página no hace ninguna petición a terceros.
+
+### Estilos y colores
+
+`landing.css` solo importa las hojas de `src/styles/landing/`, una por sección más las piezas
+comunes de las figuras y sus animaciones. El orden de los `@import` es el de la cascada: cambiarlo
+puede cambiar qué regla gana.
+
+Los colores viven en un solo sitio, la paleta de `.pl` al principio de `landing/base.css`: lo
+que Kimen ya nombra sale de sus tokens, y lo demás (las lámparas y el panel de estado, sin
+equivalente semántico en Kimen) son tonos propios con nombre. Ninguna otra regla escribe un color.
+
+### Enlaces que abren otra pestaña
+
+Llevan `OtraPestana.astro`: una flecha (`ki-icon` con `arrow-up-right`) y el texto «(se abre en
+otra pestaña)» para lector de pantalla. En un `ki-button`, la flecha va en su slot `end`.
 
 ### Animaciones
 

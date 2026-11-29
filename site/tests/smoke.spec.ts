@@ -98,6 +98,25 @@ test('los enlaces externos se abren aparte y sin acceso a esta página', async (
   );
 });
 
+test('cada enlace que abre otra pestaña lo avisa, con flecha y con texto', async ({ page }) => {
+  await page.goto('/');
+  // Solo los enlaces de la página: los <a> que ki-button pinta en su shadow DOM toman su texto
+  // del slot, y el selector de Playwright los alcanzaría también.
+  const silent = await page.evaluate(() =>
+    [...document.querySelectorAll('a[target=_blank], ki-button[target=_blank]')]
+      .filter(
+        (link) =>
+          !link.textContent?.includes('(se abre en otra pestaña)') ||
+          !link.querySelector('ki-icon[name="arrow-up-right"]'),
+      )
+      .map((link) => link.getAttribute('href')),
+  );
+  expect(silent).toEqual([]);
+  await expect(
+    page.getByRole('link', { name: 'Paquete en PyPI (se abre en otra pestaña)' }),
+  ).toBeVisible();
+});
+
 test('las pestañas del resultado cambian de panel', async ({ page }) => {
   await page.goto('/');
   const tabs = page.locator('ki-tabs');

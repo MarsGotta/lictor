@@ -2,6 +2,7 @@
 import { installCommand, repoUrl } from '../data/contenido';
 import { version } from '../site';
 import LineaMontaje from './figuras/LineaMontaje.astro';
+import OtraPestana from './OtraPestana.astro';
 ---
 
 <section class="pl-hero">
@@ -33,6 +34,7 @@ import LineaMontaje from './figuras/LineaMontaje.astro';
         </div>
         <ki-button variant="quaternary" href={repoUrl} target="_blank">
           Ver el código en GitHub
+          <OtraPestana in="button" />
         </ki-button>
       </div>
       <p class="pl-fine">
