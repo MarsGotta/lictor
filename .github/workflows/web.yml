@@ -21,10 +21,11 @@ on:
 permissions:
   contents: read
 
-# Una sola publicación a la vez, y la que está en marcha termina: cortarla dejaría Pages a medias.
+# Una ejecución a la vez por rama. En master la que está en marcha termina, porque cortarla
+# dejaría Pages a medias; en una pull request, un push nuevo cancela la anterior.
 concurrency:
   group: web-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
 jobs:
   build:

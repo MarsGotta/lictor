@@ -326,7 +326,7 @@ export const limites = {
 /** Los pasos de «Pon la línea en marcha». */
 export const pasos: string[] = [
   '**Instala Lictor como herramienta,** fuera del proyecto en el que lo uses.',
-  '**Inicialízalo en tu proyecto,** que tiene que ser un proyecto uv con su repositorio git. `lictor init` detecta el perfil, crea `lictor.json` e instala una skill para Claude Code que te ayuda a redactar los escenarios.',
+  '**Inicialízalo en tu proyecto,** con su repositorio git: un proyecto uv, o cualquier otro con `lictor init --profile generic`. `lictor init` detecta el perfil, crea `lictor.json` e instala una skill para Claude Code que te ayuda a redactar los escenarios.',
   '**Escribe los escenarios, haz commit y diagnostica.** `lictor doctor` comprueba lo mismo que una ejecución antes de llamar al agente.',
   '**Lanza la línea.** Trabaja en un worktree y una rama propios, y `lictor status` te dice por dónde va.',
   '**Revisa e integra.** El resultado es la rama `lictor/iva`. La integras tú, con un merge o una pull request.',
