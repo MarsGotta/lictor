@@ -1018,6 +1018,10 @@ body {
   margin-top: 8px;
 }
 .pl-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
   margin-top: clamp(48px, 4.4vw, 64px);
   padding-block: 20px 32px;
   border-top: 1px solid var(--pl-rule);
