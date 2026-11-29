@@ -1,18 +1,31 @@
+---
+import { codigo, pasos } from '../data/contenido';
+import { rich } from '../lib/rich';
+---
+
 <section id="empezar" class="pl-sec pl-sec-panel">
-<div class="pl-wrap">
-<div class="pl-sec-head">
-<h2 class="pl-h2">Pon la línea en marcha.</h2>
-<p class="pl-body">Necesitas Python 3.12 o superior, uv, git y la CLI de Claude Code con sesión iniciada, que es el agente por defecto.</p>
-</div>
-<div class="pl-start-grid">
-<ol class="pl-steps">
-<li><strong>Instala Lictor como herramienta,</strong> fuera del proyecto en el que lo uses.</li>
-<li><strong>Inicialízalo en tu proyecto,</strong> que tiene que ser un proyecto uv con su repositorio git. <code>lictor init</code> detecta el perfil, crea <code>lictor.json</code> e instala una skill para Claude Code que te ayuda a redactar los escenarios.</li>
-<li><strong>Escribe los escenarios, haz commit y diagnostica.</strong> <code>lictor doctor</code> comprueba lo mismo que una ejecución antes de llamar al agente.</li>
-<li><strong>Lanza la línea.</strong> Trabaja en un worktree y una rama propios, y <code>lictor status</code> te dice por dónde va.</li>
-<li><strong>Revisa e integra.</strong> El resultado es la rama <code>lictor/iva</code>. La integras tú, con un merge o una pull request.</li>
-</ol>
-<ki-code-block filename="terminal" label="Puesta en marcha" copy-label="Copiar comandos" copied-label="Copiado" copy-error-label="No se pudo copiar">uv tool install lictor&#10;&#10;cd tu-proyecto&#10;lictor init&#10;# escribe los escenarios en features/ y haz commit&#10;lictor doctor&#10;&#10;lictor run --branch iva&#10;lictor status&#10;&#10;git merge lictor/iva&#10;lictor retire iva --delete-branch</ki-code-block>
-</div>
-</div>
+  <div class="pl-wrap">
+    <div class="pl-sec-head">
+      <h2 class="pl-h2">Pon la línea en marcha.</h2>
+      <p class="pl-body">
+        Necesitas Python 3.12 o superior, uv, git y la CLI de Claude Code con sesión iniciada, que
+        es el agente por defecto.
+      </p>
+    </div>
+    <div class="pl-start-grid">
+      <ol class="pl-steps">
+        {pasos.map((paso) => (
+          <li set:html={rich(paso)} />
+        ))}
+      </ol>
+      <ki-code-block
+        filename="terminal"
+        label="Puesta en marcha"
+        copy-label="Copiar comandos"
+        copied-label="Copiado"
+        copy-error-label="No se pudo copiar"
+        set:text={codigo.puestaEnMarcha}
+      />
+    </div>
+  </div>
 </section>

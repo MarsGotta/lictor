@@ -1,28 +1,37 @@
+---
+import { limites } from '../data/contenido';
+import { rich } from '../lib/rich';
+---
+
 <section id="limites" class="pl-sec">
-<div class="pl-wrap">
-<div class="pl-sec-head">
-<h2 class="pl-h2">Lo que el verde garantiza hoy, y lo que todavía no.</h2>
-<p class="pl-body">Lictor es experimental y lo dice. Antes de confiarle un repositorio conviene saber dónde está el borde.</p>
-</div>
-<div class="pl-limits">
-<div class="pl-limit">
-<h3 class="pl-h3"><span class="pl-dot pl-dot-ok" aria-hidden="true"></span>Hoy garantiza</h3>
-<ul class="pl-list">
-<li>Ese commit exacto pasó los controles y la aceptación en un clon limpio, con un entorno comprobado por hash y sin tu configuración de usuario.</li>
-<li>El agente trabaja en una copia sin <code>.git</code> ni <code>.lictor/</code>. Las escrituras fuera de sitio se detectan y se deshacen mientras Lictor está vivo.</li>
-<li>El código de <code>src/</code> no entra en el arranque de Python, y las variables heredadas que cargan código se limpian.</li>
-</ul>
-</div>
-<div class="pl-limit pl-limit-warn">
-<div class="pl-hazard" aria-hidden="true"></div>
-<h3 class="pl-h3">Todavía no</h3>
-<ul class="pl-list">
-<li>El verde no resiste a un agente adversario. El agente corre con tus permisos y, por ruta absoluta, sigue alcanzando <code>.git</code>, <code>.lictor/</code> y <code>~/.netrc</code>.</li>
-<li>El código del proyecto se importa en el mismo proceso que el runner de tests, así que puede alterar el runner o forjar el informe de aceptación.</li>
-<li><code>forbidden_paths</code> y <code>banned_patterns</code> son heurísticas: encarecen la trampa, no la impiden.</li>
-<li>El sandbox que cierra estos huecos está previsto para el incremento 4.</li>
-</ul>
-</div>
-</div>
-</div>
+  <div class="pl-wrap">
+    <div class="pl-sec-head">
+      <h2 class="pl-h2">Lo que el verde garantiza hoy, y lo que todavía no.</h2>
+      <p class="pl-body">
+        Lictor es experimental y lo dice. Antes de confiarle un repositorio conviene saber dónde
+        está el borde.
+      </p>
+    </div>
+    <div class="pl-limits">
+      <div class="pl-limit">
+        <h3 class="pl-h3">
+          <span class="pl-dot pl-dot-ok" aria-hidden="true"></span>Hoy garantiza
+        </h3>
+        <ul class="pl-list">
+          {limites.hoy.map((texto) => (
+            <li set:html={rich(texto)} />
+          ))}
+        </ul>
+      </div>
+      <div class="pl-limit pl-limit-warn">
+        <div class="pl-hazard" aria-hidden="true"></div>
+        <h3 class="pl-h3">Todavía no</h3>
+        <ul class="pl-list">
+          {limites.todavia.map((texto) => (
+            <li set:html={rich(texto)} />
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
 </section>

@@ -34,13 +34,13 @@ npx playwright install chromium   # solo la primera vez
 npm test
 ```
 
-| Fichero | Qué comprueba |
-| :--- | :--- |
-| `tests/smoke.spec.ts` | Carga sin errores ni peticiones a terceros; los componentes de Kimen se registran; la versión es la de `pyproject.toml`; metadatos, favicon, `og.png` y `CNAME`; los enlaces de la navegación llevan a su sección y los externos se abren aparte con `noopener`; las pestañas cambian de panel; el botón copia la orden de instalación |
-| `tests/accessibility.spec.ts` | axe con WCAG 2.2 AA, en claro y oscuro, en escritorio y móvil; el enlace para saltar al contenido; en móvil, las figuras que se desplazan se alcanzan y se mueven con el teclado, y en escritorio no añaden paradas vacías |
-| `tests/responsive.spec.ts` | Ningún desbordamiento horizontal de 320 a 1920 px; el menú plegado de móvil lleva a cada sección |
-| `tests/motion.spec.ts` | Con «reducir movimiento» no se anima nada; sin esa preferencia, las líneas se animan y se pausan al salir de la pantalla |
-| `tests/visual.spec.ts` | Regresión visual de la página entera: escritorio en claro y en oscuro, y móvil |
+| Fichero                       | Qué comprueba                                                                                                                                                                                                                                                                                                                          |
+| :---------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/smoke.spec.ts`         | Carga sin errores ni peticiones a terceros; los componentes de Kimen se registran; la versión es la de `pyproject.toml`; metadatos, favicon, `og.png` y `CNAME`; los enlaces de la navegación llevan a su sección y los externos se abren aparte con `noopener`; las pestañas cambian de panel; el botón copia la orden de instalación |
+| `tests/accessibility.spec.ts` | axe con WCAG 2.2 AA, en claro y oscuro, en escritorio y móvil; el enlace para saltar al contenido; en móvil, las figuras que se desplazan se alcanzan y se mueven con el teclado, y en escritorio no añaden paradas vacías                                                                                                             |
+| `tests/responsive.spec.ts`    | Ningún desbordamiento horizontal de 320 a 1920 px; el menú plegado de móvil lleva a cada sección                                                                                                                                                                                                                                       |
+| `tests/motion.spec.ts`        | Con «reducir movimiento» no se anima nada; sin esa preferencia, las líneas se animan y se pausan al salir de la pantalla                                                                                                                                                                                                               |
+| `tests/visual.spec.ts`        | Regresión visual de la página entera: escritorio en claro y en oscuro, y móvil                                                                                                                                                                                                                                                         |
 
 ### La regresión visual
 
@@ -59,16 +59,16 @@ Revisa las capturas nuevas antes del commit: son lo que el CI dará por bueno a 
 
 ## Cómo está hecha
 
-| Ruta | Qué contiene |
-| :--- | :--- |
-| `src/pages/index.astro` | La landing, montada con una sección por componente |
-| `src/components/` | Cabecera, las siete secciones, el pie y el símbolo de Lictor (`LogoMark.astro`) |
-| `src/layouts/Base.astro` | El documento: metadatos, hojas de Kimen, fuentes, tema y scripts |
-| `src/styles/kimen-theme-planta.css` | **Planta**, el tema de Kimen de la web |
-| `src/styles/landing.css` | La maquetación y las animaciones de la página |
-| `src/scripts/kimen.ts` | Registra solo los componentes de Kimen que se usan |
-| `src/scripts/loops.ts` | Pausa las animaciones en bucle que no están en pantalla |
-| `public/` | `CNAME` del dominio, favicon e imagen para redes sociales (`og.png`) |
+| Ruta                                | Qué contiene                                                                    |
+| :---------------------------------- | :------------------------------------------------------------------------------ |
+| `src/pages/index.astro`             | La landing, montada con una sección por componente                              |
+| `src/components/`                   | Cabecera, las siete secciones, el pie y el símbolo de Lictor (`LogoMark.astro`) |
+| `src/layouts/Base.astro`            | El documento: metadatos, hojas de Kimen, fuentes, tema y scripts                |
+| `src/styles/kimen-theme-planta.css` | **Planta**, el tema de Kimen de la web                                          |
+| `src/styles/landing.css`            | La maquetación y las animaciones de la página                                   |
+| `src/scripts/kimen.ts`              | Registra solo los componentes de Kimen que se usan                              |
+| `src/scripts/loops.ts`              | Pausa las animaciones en bucle que no están en pantalla                         |
+| `public/`                           | `CNAME` del dominio, favicon e imagen para redes sociales (`og.png`)            |
 
 ### Kimen y el tema Planta
 
@@ -119,8 +119,8 @@ desde la pestaña Actions.
 
 Para que funcione, hace falta una vez:
 
-1. **Activar Pages con GitHub Actions.** En *Settings → Pages → Build and deployment*, elegir
-   *Source: GitHub Actions*.
+1. **Activar Pages con GitHub Actions.** En _Settings → Pages → Build and deployment_, elegir
+   _Source: GitHub Actions_.
 2. **Configurar el DNS de `lictor.dev`** en el proveedor del dominio:
    - Registros `A` del dominio raíz a `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y
      `185.199.111.153`.
@@ -128,8 +128,8 @@ Para que funcione, hace falta una vez:
      `2606:50c0:8003::153`.
    - Un `CNAME` de `www` a `jmorenobl.github.io`, para que `www.lictor.dev` redirija al dominio
      raíz.
-3. **Poner el dominio en Pages.** En *Settings → Pages → Custom domain*, escribir `lictor.dev`
-   y, cuando GitHub compruebe el DNS, marcar *Enforce HTTPS*. Con un workflow, el fichero
+3. **Poner el dominio en Pages.** En _Settings → Pages → Custom domain_, escribir `lictor.dev`
+   y, cuando GitHub compruebe el DNS, marcar _Enforce HTTPS_. Con un workflow, el fichero
    `public/CNAME` no basta: el dominio se fija en esa pantalla.
-4. **Verificar el dominio** (recomendado), en *Settings → Pages* de la cuenta, para que nadie más
+4. **Verificar el dominio** (recomendado), en _Settings → Pages_ de la cuenta, para que nadie más
    pueda usar `lictor.dev` en otro repositorio de GitHub.

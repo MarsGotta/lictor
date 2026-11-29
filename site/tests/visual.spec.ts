@@ -24,7 +24,10 @@ for (const { name, colorScheme, width, height } of cases) {
       animations: 'disabled',
       caret: 'hide',
       // La versión sale de pyproject.toml: una versión nueva no es un cambio de diseño.
-      mask: [page.locator('.pl-hero-copy .pl-fine'), page.locator('.pl-plate-rows > div:nth-child(2) dd')],
+      mask: [
+        page.locator('.pl-hero-copy .pl-fine'),
+        page.locator('.pl-plate-rows > div:nth-child(2) dd'),
+      ],
     });
   });
 }

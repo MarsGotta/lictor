@@ -5,5 +5,4 @@ declare const __LICTOR_VERSION__: string;
 /** La versión de `pyproject.toml`, que `astro.config.mjs` lee al construir. */
 export const version: string = __LICTOR_VERSION__;
 
-export const repoUrl = 'https://github.com/jmorenobl/lictor';
 export const siteUrl = 'https://lictor.dev';

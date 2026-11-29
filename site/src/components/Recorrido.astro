@@ -1,44 +1,77 @@
+---
+import { codigo, ramas, recorrido, type Figura } from '../data/contenido';
+import { rich } from '../lib/rich';
+import FiguraCelda from './figuras/FiguraCelda.astro';
+import FiguraClon from './figuras/FiguraClon.astro';
+import FiguraDriver from './figuras/FiguraDriver.astro';
+import FiguraRojo from './figuras/FiguraRojo.astro';
+
+// Las estaciones con dibujo; las otras dos muestran un bloque de código.
+const dibujos: Partial<Record<Figura, typeof FiguraDriver>> = {
+  driver: FiguraDriver,
+  rojo: FiguraRojo,
+  celda: FiguraCelda,
+  clon: FiguraClon,
+};
+---
+
 <section id="recorrido" class="pl-sec pl-sec-panel">
-<div class="pl-wrap">
-<div class="pl-sec-head">
-<h2 class="pl-h2">De la especificación al commit, estación por estación.</h2>
-<p class="pl-body">Tú describes al principio y revisas al final. Entre medias, el agente escribe y la máquina comprueba.</p>
-</div>
-<ol class="pl-route" data-loop="">
-<li class="pl-stop">
-<span class="pl-stop-n" aria-hidden="true">1</span>
-<div class="pl-stop-txt"><h3 class="pl-h3">Escribes los escenarios</h3><p>Cada escenario de <code>features/</code> lleva un identificador único, como <code>@IVA-001</code>. Ese tag permite seguir su rastro hasta el test y el commit.</p></div>
-<div class="pl-stop-fig"><ki-code-block language="gherkin" filename="features/iva.feature" copy-label="Copiar código" copied-label="Copiado" copy-error-label="No se pudo copiar"># language: es&#10;Característica: IVA de una factura&#10;&#10;  @IVA-001&#10;  Escenario: IVA general&#10;    Dado una factura con importe 100&#10;    Cuando calculo el IVA general&#10;    Entonces el total es 121</ki-code-block></div>
-</li>
-<li class="pl-stop">
-<span class="pl-stop-n" aria-hidden="true">2</span>
-<div class="pl-stop-txt"><h3 class="pl-h3">Un agente escribe el driver</h3><p>El driver es la batería de tests de aceptación que hará de oráculo. Lictor lo valida antes de aceptarlo: cada test tiene que ejecutar su escenario desde el <code>.feature</code> donde está, no desde una copia.</p></div>
-<div class="pl-stop-fig pl-fig"><svg class="pl-vig" viewBox="0 0 400 220" role="img" aria-label="Cada test del driver queda enlazado con su escenario."><rect class="pl-f" x="20" y="24" width="130" height="172"></rect><text class="pl-tm pl-start" x="32" y="48">iva.feature</text><rect class="pl-f" x="250" y="24" width="130" height="172"></rect><text class="pl-tm pl-start" x="262" y="48">driver</text><rect class="pl-y" x="32" y="70" width="74" height="20" rx="1"></rect><text class="pl-tk pl-start" x="38" y="84">@IVA-001</text><path class="pl-s3" d="M32 98h100"></path><rect class="pl-f" x="262" y="70" width="106" height="20" rx="1"></rect><text class="pl-tk pl-start" x="268" y="84">test_iva_001</text><path class="pl-link v2-l0" d="M106 80H262"></path><circle class="pl-ink v2-d0" cx="262" cy="80" r="3.5"></circle><rect class="pl-y" x="32" y="110" width="74" height="20" rx="1"></rect><text class="pl-tk pl-start" x="38" y="124">@IVA-002</text><path class="pl-s3" d="M32 138h100"></path><rect class="pl-f" x="262" y="110" width="106" height="20" rx="1"></rect><text class="pl-tk pl-start" x="268" y="124">test_iva_002</text><path class="pl-link v2-l1" d="M106 120H262"></path><circle class="pl-ink v2-d1" cx="262" cy="120" r="3.5"></circle><rect class="pl-y" x="32" y="150" width="74" height="20" rx="1"></rect><text class="pl-tk pl-start" x="38" y="164">@IVA-003</text><path class="pl-s3" d="M32 178h100"></path><rect class="pl-f" x="262" y="150" width="106" height="20" rx="1"></rect><text class="pl-tk pl-start" x="268" y="164">test_iva_003</text><path class="pl-link v2-l2" d="M106 160H262"></path><circle class="pl-ink v2-d2" cx="262" cy="160" r="3.5"></circle><text class="pl-tm" x="200" y="62">@scenario</text></svg></div>
-</li>
-<li class="pl-stop">
-<span class="pl-stop-n" aria-hidden="true">3</span>
-<div class="pl-stop-txt"><h3 class="pl-h3">El rojo se comprueba y se sella</h3><p>Antes de implementar nada, cada test pendiente está obligado a fallar, y por una razón válida: una aserción o un <code>NotImplementedError</code>. Después, features y driver quedan sellados con SHA-256. Si alguno cambia, el intento se aborta o se revierte.</p></div>
-<div class="pl-stop-fig pl-fig"><svg class="pl-vig" viewBox="0 0 400 220" role="img" aria-label="Los tres tests fallan en rojo y después el driver queda sellado."><circle class="pl-lamp v3-l0" cx="44" cy="62" r="9"></circle><text class="pl-tk pl-start" x="64" y="66">test_iva_001</text><text class="pl-tk pl-start pl-tx-r v3-t0" x="160" y="66">falla</text><circle class="pl-lamp v3-l1" cx="44" cy="106" r="9"></circle><text class="pl-tk pl-start" x="64" y="110">test_iva_002</text><text class="pl-tk pl-start pl-tx-r v3-t1" x="160" y="110">falla</text><circle class="pl-lamp v3-l2" cx="44" cy="150" r="9"></circle><text class="pl-tk pl-start" x="64" y="154">test_iva_003</text><text class="pl-tk pl-start pl-tx-r v3-t2" x="160" y="154">falla</text><path class="pl-s2" d="M212 106h28m-7 -6l7 6l-7 6"></path><g class="v3-st"><rect class="pl-f" x="308" y="-40" width="8" height="62"></rect><rect class="pl-ink" x="282" y="22" width="60" height="14" rx="1"></rect></g><rect class="pl-f" x="254" y="66" width="116" height="110"></rect><rect class="pl-y v3-seal" x="254" y="66" width="10" height="110"></rect><text class="pl-tk" x="317" y="92">seal.json</text><path class="pl-s3" d="M276 104h82M276 116h82M276 128h60"></path><text class="pl-t v3-seal" x="317" y="160">SHA-256</text></svg></div>
-</li>
-<li class="pl-stop">
-<span class="pl-stop-n" aria-hidden="true">4</span>
-<div class="pl-stop-txt"><h3 class="pl-h3">El agente implementa en su celda</h3><p>Trabaja escenario a escenario sobre una copia sin <code>.git</code> ni <code>.lictor/</code>. No hace commits ni se juzga a sí mismo: entrega un cambio.</p></div>
-<div class="pl-stop-fig pl-fig"><svg class="pl-vig" viewBox="0 0 400 220" role="img" aria-label="El agente trabaja dentro de su celda y entrega un cambio."><path class="pl-mesh" d="M52 36V150M68 36V150M84 36V150M100 36V150M116 36V150M132 36V150M148 36V150M164 36V150M180 36V150M196 36V150M212 36V150M228 36V150M36 60H236M36 84H236M36 108H236M36 132H236"></path><path class="pl-guard" d="M36 184V36H236V184"></path><path class="pl-s" d="M20 184H252"></path><rect class="pl-f" x="74" y="156" width="74" height="28" rx="2"></rect><rect class="pl-seal" x="74" y="156" width="7" height="28"></rect><text class="pl-pid" x="114" y="175">001</text><rect class="pl-fs" x="188" y="112" width="18" height="72"></rect><g class="v4-u"><path class="pl-arm" d="M197 100L150 64"></path><g class="v4-f"><path class="pl-arm" d="M150 64L122 138"></path><path class="pl-s" d="M114 138h16M122 138v10"></path><circle class="pl-f" cx="150" cy="64" r="6"></circle></g><circle class="pl-f" cx="197" cy="100" r="9"></circle></g><rect class="pl-f" x="272" y="36" width="108" height="124"></rect><text class="pl-tk pl-start" x="284" y="58">src/iva/</text><g class="v4-b0"><text class="pl-tk pl-start pl-tx-v" x="284" y="80">+</text><path class="pl-bar" d="M300 76h62"></path></g><g class="v4-b1"><text class="pl-tk pl-start pl-tx-v" x="284" y="100">+</text><path class="pl-bar" d="M300 96h44"></path></g><g class="v4-b2"><text class="pl-tk pl-start pl-tx-v" x="284" y="120">+</text><path class="pl-bar" d="M300 116h56"></path></g><g class="v4-b3"><text class="pl-tk pl-start pl-tx-v" x="284" y="140">+</text><path class="pl-bar" d="M300 136h30"></path></g><text class="pl-tm" x="136" y="208">copia sin .git ni .lictor/</text><text class="pl-tm" x="326" y="180">solo entrega</text><text class="pl-tm" x="326" y="196">un cambio</text></svg></div>
-</li>
-<li class="pl-stop">
-<span class="pl-stop-n" aria-hidden="true">5</span>
-<div class="pl-stop-txt"><h3 class="pl-h3">El intento cruza las puertas</h3><p>Los controles y la aceptación corren sobre un commit candidato, en un clon limpio. La tubería corta en el primer fallo bloqueante y devuelve el error condensado al siguiente intento.</p></div>
-<div class="pl-stop-fig pl-fig"><svg class="pl-vig" viewBox="0 0 400 220" role="img" aria-label="El commit candidato se verifica en un clon limpio, puerta por puerta."><rect class="pl-f" x="24" y="64" width="118" height="96"></rect><text class="pl-tm" x="83" y="56">copia del agente</text><rect class="pl-piece" x="46" y="98" width="74" height="28" rx="2"></rect><rect class="pl-seal" x="46" y="98" width="7" height="28"></rect><text class="pl-pid" x="86" y="117">001</text><path class="pl-s2" d="M156 112h66m-8 -7l8 7l-8 7"></path><text class="pl-tm" x="189" y="100">commit</text><text class="pl-tm" x="189" y="134">candidato</text><rect class="pl-f" x="236" y="36" width="140" height="152"></rect><text class="pl-tm" x="306" y="28">clon limpio</text><circle class="pl-lamp v5-l0" cx="266" cy="78" r="9"></circle><text class="pl-tk" x="266" y="104">L0</text><circle class="pl-lamp v5-l1" cx="306" cy="78" r="9"></circle><text class="pl-tk" x="306" y="104">L1</text><circle class="pl-lamp v5-l2" cx="346" cy="78" r="9"></circle><text class="pl-tk" x="346" y="104">L2</text><circle class="pl-lamp v5-l3" cx="266" cy="136" r="9"></circle><text class="pl-tk" x="266" y="162">L3</text><circle class="pl-lamp v5-l4" cx="306" cy="136" r="9"></circle><text class="pl-tk" x="306" y="162">L4</text><circle class="pl-lamp v5-l5" cx="346" cy="136" r="9"></circle><text class="pl-tk" x="346" y="162">L5</text></svg></div>
-</li>
-<li class="pl-stop">
-<span class="pl-stop-n" aria-hidden="true">6</span>
-<div class="pl-stop-txt"><h3 class="pl-h3">Lictor hace el commit</h3><p>Si todo pasa, la rama avanza a ese SHA exacto: un commit atómico por escenario. Después, una llamada aparte puede mejorar el diseño sin cambiar el comportamiento. Se verifica igual y entra como commit propio, o se descarta y el verde se queda.</p></div>
-<div class="pl-stop-fig"><ki-code-block filename="git log lictor/iva" label="Commit de un escenario" copyable="false">feat(IVA-001): implementar escenario&#10;&#10;Scenario: IVA-001&#10;Lictor-Run: 20261110-101500-3f9c&#10;Lictor-Attempts: 1</ki-code-block></div>
-</li>
-</ol>
-<div class="pl-branches">
-<div class="pl-branch"><h3 class="pl-h4">Si un escenario no sale</h3><p>Cuando agota sus intentos, o el agente declara que la especificación es contradictoria con <code>LICTOR: SPEC_CONFLICT</code>, el escenario queda en cuarentena con su motivo y la línea sigue con el resto.</p></div>
-<div class="pl-branch"><h3 class="pl-h4">Si se agota la cuota</h3><p>La ejecución se pausa en un checkpoint y sale con <code>exit 50</code>. Al volver a lanzar <code>lictor run</code> continúa donde quedó.</p></div>
-</div>
-</div>
+  <div class="pl-wrap">
+    <div class="pl-sec-head">
+      <h2 class="pl-h2">De la especificación al commit, estación por estación.</h2>
+      <p class="pl-body">
+        Tú describes al principio y revisas al final. Entre medias, el agente escribe y la máquina
+        comprueba.
+      </p>
+    </div>
+    <ol class="pl-route" data-loop="">
+      {recorrido.map(({ titulo, texto, figura }, i) => {
+        const Dibujo = dibujos[figura];
+        return (
+          <li class="pl-stop">
+            <span class="pl-stop-n" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div class="pl-stop-txt">
+              <h3 class="pl-h3">{titulo}</h3>
+              <p set:html={rich(texto)} />
+            </div>
+            {Dibujo ? (
+              <div class="pl-stop-fig pl-fig">
+                <Dibujo />
+              </div>
+            ) : figura === 'gherkin' ? (
+              <div class="pl-stop-fig">
+                <ki-code-block
+                  language="gherkin"
+                  filename="features/iva.feature"
+                  copy-label="Copiar código"
+                  copied-label="Copiado"
+                  copy-error-label="No se pudo copiar"
+                  set:text={codigo.gherkin}
+                />
+              </div>
+            ) : (
+              <div class="pl-stop-fig">
+                <ki-code-block
+                  filename="git log lictor/iva"
+                  label="Commit de un escenario"
+                  copyable="false"
+                  set:text={codigo.commit}
+                />
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+    <div class="pl-branches">
+      {ramas.map(({ titulo, texto }) => (
+        <div class="pl-branch">
+          <h3 class="pl-h4">{titulo}</h3>
+          <p set:html={rich(texto)} />
+        </div>
+      ))}
+    </div>
+  </div>
 </section>
