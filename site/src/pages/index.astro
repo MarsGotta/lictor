@@ -1,0 +1,30 @@
+---
+import Empezar from '../components/Empezar.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Limites from '../components/Limites.astro';
+import Problema from '../components/Problema.astro';
+import Puertas from '../components/Puertas.astro';
+import Recorrido from '../components/Recorrido.astro';
+import Resultado from '../components/Resultado.astro';
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Lictor: el agente propone, Lictor dispone"
+  description="Lictor es una factoría agéntica de software. Un agente implementa tus escenarios Gherkin y un arnés determinista decide qué entra en el repositorio."
+>
+  <div id="top" class="pl" data-motion="on">
+    <Header />
+    <main id="contenido">
+      <Hero />
+      <Problema />
+      <Recorrido />
+      <Puertas />
+      <Resultado />
+      <Limites />
+      <Empezar />
+    </main>
+    <Footer />
+  </div>
+</Base>

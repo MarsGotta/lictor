@@ -1,0 +1,61 @@
+---
+// Kimen: el núcleo de tokens, la hoja de cada etiqueta que usa la página y el contrato de página.
+import '@kimen/tokens/css/core';
+import '@kimen/tokens/css/ki-badge';
+import '@kimen/tokens/css/ki-button';
+import '@kimen/tokens/css/ki-code-block';
+import '@kimen/tokens/css/ki-copy-button';
+import '@kimen/tokens/css/ki-tab';
+import '@kimen/tokens/css/ki-tab-panel';
+import '@kimen/tokens/css/ki-table';
+import '@kimen/tokens/css/ki-tabs';
+import '@kimen/tokens/css/ki-top-nav';
+import '@kimen/tokens/css/base';
+// Fuentes servidas desde la propia web: Instrument Sans (onmars), Barlow Condensed y JetBrains Mono.
+import '@kimen/tokens/css/onmars-fonts.css';
+import '@fontsource/barlow-condensed/latin-500.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
+// El tema Planta va después de Kimen, y la página, al final.
+import '../styles/kimen-theme-planta.css';
+import '../styles/landing.css';
+import { siteUrl } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const ogImage = new URL('/og.png', siteUrl).href;
+---
+<!doctype html>
+<html lang="es" data-ki-theme="planta">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f7f8f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171a1c" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Lictor" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <slot />
+    <script src="../scripts/kimen.ts"></script>
+    <script src="../scripts/loops.ts"></script>
+  </body>
+</html>

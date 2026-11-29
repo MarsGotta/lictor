@@ -1,0 +1,20 @@
+<section id="problema" class="pl-sec">
+<div class="pl-wrap">
+<div class="pl-sec-head">
+<h2 class="pl-h2">Un agente suelto toma atajos.</h2>
+<p class="pl-body">Dejar a un agente de codificación sin vigilancia sobre un repositorio suele acabar igual: el test se edita hasta que pasa, el linter se silencia y el verde deja de significar algo. Lictor invierte el control. Cada atajo conocido tiene un control que lo corta.</p>
+</div>
+<div class="pl-ledger">
+<div class="pl-ledger-head" aria-hidden="true"><span>Lo que hace un agente sin vigilancia</span><span>El control que lo corta</span></div>
+<ul class="pl-ledger-rows">
+<li class="pl-row"><p class="pl-row-a">Edita los tests hasta que pasan, en vez de arreglar el código.</p><div class="pl-row-b"><p><strong>Sello SHA-256.</strong> Las features y el driver de aceptación quedan sellados en <code>.lictor/seal.json</code>. Cualquier alteración aborta o revierte el intento.</p><code class="pl-tag">L0-sello</code></div></li>
+<li class="pl-row"><p class="pl-row-a">Escribe tests que ya pasaban y no prueban la funcionalidad nueva.</p><div class="pl-row-b"><p><strong>Regla del rojo.</strong> Antes de implementar un escenario pendiente, su test de aceptación está obligado a fallar.</p><code class="pl-tag">red_check</code></div></li>
+<li class="pl-row"><p class="pl-row-a">Silencia los errores con <code># noqa</code>, <code># type: ignore</code> o <code># pragma: no cover</code>.</p><div class="pl-row-b"><p><strong>Escáner de supresiones.</strong> Revisa cada línea que añade el intento y lo rechaza si encuentra una directiva prohibida.</p><code class="pl-tag">L0-supresiones</code></div></li>
+<li class="pl-row"><p class="pl-row-a">Toca archivos que no debía: <code>pyproject.toml</code>, la configuración o el estado interno.</p><div class="pl-row-b"><p><strong>Fronteras de rutas.</strong> Solo puede escribir en <code>paths.writable</code>. Lo demás falla el intento, y <code>.lictor/</code> se protege con instantáneas en memoria.</p><code class="pl-tag">L0-rutas</code></div></li>
+<li class="pl-row"><p class="pl-row-a">Deja el verde en ficheros que nadie versiona.</p><div class="pl-row-b"><p><strong>Commit candidato en clon limpio.</strong> Los controles y la aceptación corren sobre lo que se va a commitear, en un entorno comprobado por hash.</p><code class="pl-tag">clon limpio</code></div></li>
+<li class="pl-row"><p class="pl-row-a">Rompe escenarios anteriores al arreglar el actual.</p><div class="pl-row-b"><p><strong>No regresión.</strong> Tiene que pasar el escenario actual y todos los que ya estaban en verde.</p><code class="pl-tag">L3</code></div></li>
+<li class="pl-row"><p class="pl-row-a">Se queda a medias cuando se agota la cuota.</p><div class="pl-row-b"><p><strong>Checkpoints y pausa limpia.</strong> El estado del grafo se guarda en SQLite y <code>lictor run</code> reanuda donde quedó.</p><code class="pl-tag">exit 50</code></div></li>
+</ul>
+</div>
+</div>
+</section>
